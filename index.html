@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free ZONG Offer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #f5c9e0, #c5d9ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h1 {
+      font-size: 22px;
+      color: white;
+      margin: 10px 0;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #eee;
+      margin-bottom: 20px;
+    }
+
+    .gift-emoji {
+      font-size: 40px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .package-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .package-buttons button {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #f0f0f0;
+      transition: background-color 0.3s;
+    }
+
+    .package-buttons button.active {
+      background-color: #d0d8ff;
+    }
+
+    .tip {
+      font-size: 12px;
+      color: #eee;
+      margin-bottom: 20px;
+    }
+
+    .activate-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #ffd700;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .telegram-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #0077ff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #25D366;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Modal Styles */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-content h2 {
+      margin-top: 0;
+    }
+
+    .modal-content input {
+      width: 80%;
+      padding: 10px;
+      margin-top: 15px;
+      font-size: 18px;
+      text-align: center;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .modal-content button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #0077ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .modal-content .close-btn {
+      background-color: #ccc;
+      color: black;
+    }
+
+    .modal-content .resend-btn {
+      margin-top: 10px;
+      background-color: transparent;
+      color: #0077ff;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: normal;
+    }
+
+    .modal-content .resend-btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="gift-emoji">🎁</div>
+    <h1>Free ZONG Offer</h1>
+    <p><strong style="color: #adff2f;">Choose 2GB, 25GB or 50GB</strong></p>
+    <p>Enter your Zong number, pick a package, and activate instantly.</p>
+
+    <input type="text" placeholder="92XXXXXXXXXXX" id="phoneInput" />
+
+    <div class="package-buttons">
+      <button data-value="2GB">2GB</button>
+      <button data-value="25GB">25GB</button>
+      <button data-value="50GB">50GB</button>
+    </div>
+
+    <div class="tip">
+      Tip: If you haven’t linked your Number yet, open <strong>@ZongRewardBot</strong> → verify number, then return here.
+    </div>
+
+    <button class="activate-btn" id="activateBtn">Activate Offer</button>
+
+    <a href="https://t.me/allinternetnetwork" target="_blank">
+      <button class="telegram-btn">📩 Join Telegram Channel</button>
+    </a>
+
+    <a href="https://whatsapp.com/channel/0029VbBEYLRKwqSQyZnphQ1j" target="_blank">
+      <button class="whatsapp-btn">💬 Join WhatsApp Channel</button>
+    </a>
+  </div>
+
+  <!-- Modal for OTP -->
+  <div class="modal" id="otpModal">
+    <div class="modal-content">
+      <h2>Enter 6-digit OTP</h2>
+      <input type="text" id="otpInput" maxlength="6" placeholder="______" pattern="[0-9]*" inputmode="numeric" />
+      <br>
+      <button onclick="submitOtp()">Submit</button>
+      <br>
+      <button class="resend-btn" id="resendBtn" onclick="resendOtp()">🔄 Resend OTP</button>
+      <br>
+      <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const packageButtons = document.querySelectorAll(".package-buttons button");
+    let selectedPackage = "";
+    let resendCooldown = 1800; // 30 minutes in seconds
+    let timerInterval;
+
+    packageButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        packageButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+        selectedPackage = button.dataset.value;
+        console.log("Selected Package:", selectedPackage);
+      });
+    });
+
+    document.getElementById("activateBtn").addEventListener("click", () => {
+      const phone = document.getElementById("phoneInput").value.trim();
+      if (!phone.match(/^92\d{10}$/)) {
+        alert("Please enter a valid ZONG number (e.g., 923001234567).");
+        return;
+      }
+      if (!selectedPackage) {
+        alert("Please select a data package.");
+        return;
+      }
+      document.getElementById("otpModal").style.display = "flex";
+    });
+
+    function closeModal() {
+      document.getElementById("otpModal").style.display = "none";
+      document.getElementById("otpInput").value = "";
+    }
+
+    function submitOtp() {
+      const otp = document.getElementById("otpInput").value.trim();
+      if (/^\d{6}$/.test(otp)) {
+        // Change this to your actual OTP or logic
+        if (otp === "123456") {
+          alert(`OTP submitted: ${otp}\nPhone: ${document.getElementById("phoneInput").value}\nPackage: ${selectedPackage}`);
+          closeModal();
+        } else {
+          alert("Wrong OTP! Redirecting...");
+          closeModal();
+          const links = [
+            "https://t.me/allinternetnetwork",
+            "https://whatsapp.com/channel/0029VbBEYLRKwqSQyZnphQ1j"
+          ];
+          const randomIndex = Math.floor(Math.random() * links.length);
+          window.open(links[randomIndex], "_blank");
+        }
+      } else {
+        alert("Please enter a valid 6-digit OTP.");
+      }
+    }
+
+    function resendOtp() {
+      const resendBtn = document.getElementById("resendBtn");
+
+      resendBtn.disabled = true;
+      resendBtn.style.opacity = "0.5";
+
+      let timeLeft = resendCooldown;
+      updateTimerLabel(timeLeft);
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerLabel(timeLeft);
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          resendBtn.disabled = false;
+          resendBtn.textContent = "🔄 Resend OTP";
+          resendBtn.style.opacity = "1";
+        }
+      }, 1000);
+
+      alert("A new OTP has been sent to your number.");
+    }
+
+    function updateTimerLabel(seconds) {
+      const resendBtn = document.getElementById("resendBtn");
+      const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+      const secs = (seconds % 60).toString().padStart(2, '0');
+      resendBtn.textContent = `⏳ Wait ${mins}:${secs}`;
+    }
+  </script>
+</body>
+</html>
